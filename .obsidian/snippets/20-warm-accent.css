@@ -1,31 +1,45 @@
-/* Soft Paper 去蓝：把原来的青蓝强调色（sapphire #1A7DA4）换成赭石/暖棕 */
+/* Soft Paper 统一强调色：低饱和、亮暗双模式都压得住
+   方案 A · 苔绿 Sage（当前）—— 米色纸 + 苔痕，不抢戏
+   ------------------------------------------------------------
+   想换别的，只改下面两组 RGB 三数即可（其余规则自动跟随）：
+   B 墨青 slate : 亮 #44625C → 68, 98, 92   | 暗 #8FAEAA → 143, 174, 170
+   C 暖褐 umber : 亮 #6B5B4E → 107, 91, 78  | 暗 #B9A48C → 185, 164, 140
+   D 灰紫 mauve : 亮 #6E6480 → 110, 100, 128 | 暗 #AFA3BC → 175, 163, 188
+   对比度（亮度对照）：A 亮 5.23 / 暗 6.47；B 5.40 / 6.30；C 5.26 / 6.26；D 4.48 / 6.28
+*/
+
+/* ── 亮色：苔绿 ── */
 .theme-light {
-  --ctp-accent: 156, 82, 39;           /* #9C5227 赭石，在 #EEE6DD 上对比约 4.6:1 */
-  --ctp-sapphire: 156, 82, 39;
-  --sp-blue-light: #9C5227;
+  --ctp-accent: 79, 100, 73;          /* #4F6449 */
+  --ctp-sapphire: 79, 100, 73;
+  --sp-blue-light: #4F6449;
+  --text-selection: rgba(79, 100, 73, 0.20);
 }
 
+/* ── 暗色：同色相提亮，去掉原来的霓虹青 ── */
 .theme-dark {
-  --ctp-accent: 214, 138, 90;          /* 暗色里用亮一点的琥珀棕 */
-  --ctp-sapphire: 214, 138, 90;
-  --sp-blue-light: #D08A5A;
+  --ctp-accent: 157, 176, 143;        /* #9DB08F */
+  --ctp-sapphire: 157, 176, 143;
+  --sp-teal-link: #9DB08F;
+  --sp-teal-active: #9DB08F;
+  --sp-teal-dark: #7E9276;
+  --sp-blue-light: #9DB08F;
+  --text-selection: rgba(157, 176, 143, 0.22);
 }
 
-/* 原主题写死的几处蓝色（标签 hover / 激活标签标题）一起改暖 */
+/* ── 清掉主题里写死的青蓝/霓虹紫 ── */
 .theme-light .mod-right-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
-  background-color: rgba(156, 82, 39, 0.9) !important;
+  background-color: rgba(79, 100, 73, 0.85) !important;
 }
 .theme-light.theme-light .mod-right-split .workspace-tab-header.is-active:hover {
-  background-color: #8A4720 !important;
+  background-color: #3E5039 !important;
 }
 .theme-light .is-focused .mod-active .workspace-tab-header.is-active .workspace-tab-header-inner-title {
-  color: #9C5227 !important;
+  color: #4F6449 !important;
 }
-
-/* 选中文字高亮跟强调色同源，避免残留蓝 */
-.theme-light {
-  --text-selection: rgba(156, 82, 39, 0.22);
+.theme-dark.theme-dark .mod-right-split .workspace-tab-header.is-active:hover {
+  background-color: #7E9276 !important;
 }
-.theme-dark {
-  --text-selection: rgba(214, 138, 90, 0.25);
+.theme-dark .is-focused .mod-active .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: #9DB08F !important;
 }
