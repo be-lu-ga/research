@@ -9,3 +9,6 @@
 .DS_Store
 Thumbs.db
 *.tmp
+
+# 主题（含内嵌字体，43MB，可随时重装，不入库）
+.obsidian/themes/
