@@ -88,15 +88,35 @@ body.theme-dark.theme-dark {
 }
 
 /* ── 宽表格文档 ──
-   正文默认仍 760px；表格多（雷达 9 列、台账 10 列）的文档在 frontmatter 写
-   `cssclass: wide`，阅读区放宽到 1180px，表格不再被右边缘裁掉。 */
+   正文默认仍 760px；表格多的文档在 frontmatter 写 `cssclasses: wide`
+   （Obsidian 新版属性名是复数，单数 cssclass 已不生效），阅读区放宽到 1180px。 */
 .markdown-preview-view.wide .markdown-preview-sizer,
+.markdown-reading-view.wide .markdown-preview-sizer,
 .markdown-source-view.mod-cm6.wide .cm-sizer {
   max-width: 1180px;
 }
 
-/* 兜底：即便没有 wide，也不把超出部分硬裁掉，改为容器内横向滚动 */
-.markdown-preview-view,
-.markdown-reading-view {
-  overflow-x: auto;
+/* 兜底一：表格宽度锁定在容器内（100%），不再顶出阅读区右边缘。
+   不用 display:block 做外层滚动 —— 那会产生匿名表盒、退化成
+   border-spacing 2px，表格线会断开。 */
+.markdown-rendered table,
+.markdown-preview-view table,
+.cm-table-widget table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: auto;
+}
+
+/* 兜底二：单元格允许任意断行，避免长串把整张表顶宽 */
+.markdown-rendered table th,
+.markdown-rendered table td,
+.cm-table-widget table th,
+.cm-table-widget table td {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* 宽版文档里让表格吃满 1180px，列宽由内容自然分配 */
+.markdown-preview-view.wide .markdown-rendered table {
+  min-width: 100%;
 }
