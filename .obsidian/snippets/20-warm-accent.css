@@ -158,13 +158,13 @@ body.theme-dark {
   --sp-surface-gray: #131210;
 }
 
-/* ============ 标题结构色（只留熟褐一支） ============ */
+/* ============ 标题一律墨色，不用彩色结构色 ============ */
 body.theme-light .markdown-rendered h1,
 body.theme-light .markdown-rendered h2,
-body.theme-light .inline-title { color: #7A5545; }
+body.theme-light .inline-title { color: #282522; }
 body.theme-dark .markdown-rendered h1,
 body.theme-dark .markdown-rendered h2,
-body.theme-dark .inline-title { color: #C9A483; }
+body.theme-dark .inline-title { color: #DDD7CC; }
 body.theme-light .markdown-rendered h3,
 body.theme-light .markdown-rendered h4 { color: #282522; }
 body.theme-dark .markdown-rendered h3,
@@ -187,6 +187,33 @@ body.theme-dark .kicker { color: #B87A62; }
 .theme-light.theme-light .callout-title,
 .theme-dark.theme-dark .callout-title {
   font-family: "Noto Sans SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+/* ============ 摘要卡片（> [!paper]） ============
+   周报 01 节每条核心事件用它承载：标题在外面做 h3（保留大纲），
+   四段正文（事件 / 为什么重要 / 产业影响 / 持续关注）装进卡片里。 */
+.theme-light.theme-light .callout[data-callout="paper"],
+.theme-dark.theme-dark .callout[data-callout="paper"] {
+  background-color: var(--bg-callout);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-soft);
+  border-radius: 0 3px 3px 0;
+  padding: .5em .95em .55em;
+  margin-block: .45em 1.05em;
+}
+.callout[data-callout="paper"] .callout-title { display: none; }
+.callout[data-callout="paper"] .callout-content > p {
+  margin-block: .3em;
+  line-height: 1.7;
+}
+.callout[data-callout="paper"] .callout-content > p + p { margin-top: .5em; }
+/* 段首粗体标签（**事件**：…）转成小字号无衬线「栏目名」 */
+.callout[data-callout="paper"] .callout-content > p > strong:first-child {
+  font-family: "Noto Sans SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: .84em;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--accent-soft);
 }
 .theme-light.theme-light .markdown-rendered blockquote,
 .theme-dark.theme-dark .markdown-rendered blockquote {
