@@ -1,8 +1,85 @@
-/* 中文衬线补丁：西文保留主题字体，中文用宋体系，避免与西文衬线混排割裂 */
-.theme-light, .theme-dark {
-  --font-text-theme: 'Literata', 'Songti SC', 'Source Han Serif SC', 'Noto Serif SC', 'STSong', 'SimSun', serif;
-  --font-text: var(--font-text-theme);
+/* ─────────────────────────────────────────────
+   10 · 排版层（覆盖 10-cjk-serif）
+   正文：思源宋体（Noto Serif SC）+ Georgia
+   标题/表格/界面：思源黑体（Noto Sans SC）
+   阅读宽度 760px · 行高 1.75
+   ───────────────────────────────────────────── */
+
+body {
+  /* 正文：拉丁 Georgia 在前，中文落到思源宋体，再退宋体 */
+  --font-text: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --font-text-theme: Georgia, "Noto Serif SC", "SimSun", serif;
+  --font-text-override: Georgia, "Noto Serif SC", "SimSun", serif;
+
+  /* 标题、表格、标签：无衬线 */
+  --font-heading: "Noto Sans SC", "Source Han Sans SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --heading-font: "Noto Sans SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-interface-theme: "Noto Sans SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-interface-override: "Noto Sans SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-monospace-theme: "Cascadia Mono", "Consolas", "Microsoft YaHei", monospace;
+
+  --line-height-normal: 1.75;
+  --line-height-tight: 1.35;
+  --font-text-size: 17px;
 }
-.markdown-reading-view, .markdown-source-view, .cm-content, .markdown-preview-view {
-  font-family: var(--font-text-theme);
+
+/* 阅读宽度：720–780 区间取 760，编辑器与阅读视图一致 */
+.markdown-preview-view .markdown-preview-sizer,
+.markdown-source-view.mod-cm6 .cm-sizer,
+.markdown-source-view.mod-cm6 .cm-contentContainer {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.markdown-rendered,
+.cm-content,
+.markdown-rendered p,
+.cm-line {
+  font-family: var(--font-text);
+  line-height: var(--line-height-normal);
+}
+
+.markdown-rendered p { margin-block: .55em; }
+
+/* 标题：无衬线、字距收紧、层级靠字号与留白 */
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6,
+.cm-header {
+  font-family: var(--font-heading);
+  letter-spacing: .015em;
+  line-height: 1.4;
+}
+.markdown-rendered h1 { font-size: 1.85em; margin-block: 1.1em .5em; }
+.markdown-rendered h2 { font-size: 1.42em; margin-block: 1.5em .45em; }
+.markdown-rendered h3 { font-size: 1.16em; margin-block: 1.2em .35em; }
+.markdown-rendered h4 { font-size: 1.02em; }
+
+/* 表格：无衬线 + 等宽数字，像期刊数据表 */
+.markdown-rendered table,
+.cm-table-widget table {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  font-size: .93em;
+  line-height: 1.55;
+}
+.markdown-rendered th { font-weight: 600; }
+
+/* 引用块（四段式导语）：竖线与底色在 20-warm-accent 里定义，这里只管字 */
+.markdown-rendered blockquote > p:first-child,
+.markdown-rendered blockquote strong:first-child {
+  font-family: var(--font-heading);
+  font-size: .92em;
+  letter-spacing: .02em;
+}
+
+/* 图片说明、脚注：次要信息用 muted */
+.markdown-rendered .image-embed + em,
+.markdown-rendered figcaption,
+.markdown-rendered .footnotes {
+  font-size: .88em;
+  color: var(--text-muted);
 }

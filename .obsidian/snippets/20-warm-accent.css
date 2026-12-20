@@ -1,45 +1,229 @@
-/* Soft Paper 统一强调色：低饱和、亮暗双模式都压得住
-   方案 A · 苔绿 Sage（当前）—— 米色纸 + 苔痕，不抢戏
-   ------------------------------------------------------------
-   想换别的，只改下面两组 RGB 三数即可（其余规则自动跟随）：
-   B 墨青 slate : 亮 #44625C → 68, 98, 92   | 暗 #8FAEAA → 143, 174, 170
-   C 暖褐 umber : 亮 #6B5B4E → 107, 91, 78  | 暗 #B9A48C → 185, 164, 140
-   D 灰紫 mauve : 亮 #6E6480 → 110, 100, 128 | 暗 #AFA3BC → 175, 163, 188
-   对比度（亮度对照）：A 亮 5.23 / 暗 6.47；B 5.40 / 6.30；C 5.26 / 6.26；D 4.48 / 6.28
-*/
+/* ─────────────────────────────────────────────
+   20 · 色板层（覆盖 20-warm-accent）
+   浅色：象牙宣纸 × 铅字墨灰
+   深色：暖石墨 × 羊皮纸灰
+   专色三支：普鲁士蓝(结构) · 钢蓝(链接) · 赭石(辅助)
+   ───────────────────────────────────────────── */
 
-/* ── 亮色：苔绿 ── */
-.theme-light {
-  --ctp-accent: 79, 100, 73;          /* #4F6449 */
-  --ctp-sapphire: 79, 100, 73;
-  --sp-blue-light: #4F6449;
-  --text-selection: rgba(79, 100, 73, 0.20);
+/* ============ 浅色：象牙宣纸 ============ */
+body.theme-light {
+  /* Catppuccin 底层（Soft Paper 用 rgb(var(--ctp-*)) 取色，必须改这里） */
+  --ctp-base: 248, 245, 238;      /* #F8F5EE 正文纸色 */
+  --ctp-mantle: 239, 236, 227;    /* #EFECE3 边栏 */
+  --ctp-crust: 231, 227, 217;
+  --ctp-surface0: 242, 238, 228;  /* #F2EEE4 卡片 */
+  --ctp-surface1: 223, 217, 204;  /* #DFD9CC 卡片描边 */
+  --ctp-surface2: 221, 214, 199;  /* #DDD6C7 分割线 */
+  --ctp-text: 38, 36, 33;         /* #262421 铅字炭黑 */
+  --ctp-subtext1: 99, 94, 85;     /* #635E55 次要 */
+  --ctp-subtext0: 122, 116, 105;
+  --ctp-overlay1: 145, 139, 127;  /* #918B7F 弱提示 */
+  --ctp-overlay0: 163, 156, 143;
+  --ctp-sapphire: 31, 74, 92;     /* #1F4A5C 普鲁士蓝 */
+  --ctp-blue: 44, 95, 114;        /* #2C5F72 钢蓝 */
+  --ctp-teal: 126, 59, 43;        /* #7E3B2B 赭石 */
+  --ctp-green: 47, 93, 74;
+  --ctp-yellow: 125, 90, 32;
+  --ctp-peach: 126, 59, 43;
+  --ctp-lavender: 79, 75, 115;
+  --ctp-mauve: 79, 75, 115;
+  --ctp-red: 126, 59, 43;
+
+  /* Obsidian 核心变量 */
+  --background-primary: #F8F5EE;
+  --background-primary-alt: #F5F1E8;
+  --background-secondary: #EFECE3;
+  --background-secondary-alt: #E9E5DA;
+  --background-modifier-border: #DDD6C7;
+  --background-modifier-border-hover: #D3CBB8;
+  --background-modifier-hover: rgba(31, 74, 92, .05);
+  --background-modifier-active-hover: rgba(31, 74, 92, .09);
+
+  --text-normal: #262421;
+  --text-muted: #635E55;
+  --text-faint: #918B7F;
+  --text-accent: #2C5F72;
+  --text-accent-hover: #1F4A5C;
+  --text-on-accent: #F8F5EE;
+  --text-selection: rgba(31, 74, 92, .16);
+  --text-highlight-bg: rgba(126, 59, 43, .14);
+
+  --interactive-accent: #1F4A5C;
+  --interactive-accent-hover: #2C5F72;
+  --interactive-hover: #E9E5DA;
+
+  --tag-background: #EFECE1;
+  --tag-color: #635E55;
+  --tag-background-hover: #E5DFD0;
+  --tag-color-hover: #262421;
+
+  --code-background: #F2EEE4;
+  --code-normal: #262421;
+  --hr-color: #DDD6C7;
+  --table-border-color: #DDD6C7;
+  --table-header-background: #F2EEE4;
+
+  /* 专色（供 10 与下文引用） */
+  --accent-primary: #1F4A5C;
+  --accent-link: #2C5F72;
+  --accent-secondary: #7E3B2B;
+  --bg-editor: #F8F5EE;
+  --bg-sidebar: #EFECE3;
+  --bg-callout: #F2EEE4;
+  --border-subtle: #DDD6C7;
+  --blockquote-background-color: transparent;
+  --inline-title-color: #1F4A5C;
+
+  /* Soft Paper 内部写死色，一并覆盖，避免残留冷调 */
+  --sp-teal-link: #2C5F72;
+  --sp-teal-active: #1F4A5C;
+  --sp-blue-light: #2C5F72;
+  --sp-teal-dark: #1F4A5C;
+  --sp-surface-gray: #EFECE3;
 }
 
-/* ── 暗色：同色相提亮，去掉原来的霓虹青 ── */
-.theme-dark {
-  --ctp-accent: 157, 176, 143;        /* #9DB08F */
-  --ctp-sapphire: 157, 176, 143;
-  --sp-teal-link: #9DB08F;
-  --sp-teal-active: #9DB08F;
-  --sp-teal-dark: #7E9276;
-  --sp-blue-light: #9DB08F;
-  --text-selection: rgba(157, 176, 143, 0.22);
+/* ============ 深色：暖石墨 × 羊皮纸灰 ============ */
+body.theme-dark {
+  --ctp-base: 28, 27, 24;         /* #1C1B18 */
+  --ctp-mantle: 22, 21, 19;       /* #161513 */
+  --ctp-crust: 18, 17, 15;
+  --ctp-surface0: 35, 33, 29;     /* #23211D */
+  --ctp-surface1: 58, 54, 46;
+  --ctp-surface2: 72, 67, 59;
+  --ctp-text: 222, 217, 206;      /* #DED9CE */
+  --ctp-subtext1: 158, 151, 139;  /* #9E978B */
+  --ctp-subtext0: 133, 127, 117;
+  --ctp-overlay1: 111, 106, 96;
+  --ctp-overlay0: 90, 86, 78;
+  --ctp-sapphire: 120, 167, 184;  /* #78A7B8 */
+  --ctp-blue: 120, 167, 184;
+  --ctp-teal: 201, 138, 116;      /* #C98A74 */
+  --ctp-green: 134, 184, 162;
+  --ctp-yellow: 207, 175, 115;
+  --ctp-peach: 201, 138, 116;
+  --ctp-lavender: 166, 161, 204;
+  --ctp-mauve: 166, 161, 204;
+  --ctp-red: 201, 138, 116;
+
+  --background-primary: #1C1B18;
+  --background-primary-alt: #201F1B;
+  --background-secondary: #161513;
+  --background-secondary-alt: #191816;
+  --background-modifier-border: #3B372F;
+  --background-modifier-border-hover: #4A453B;
+  --background-modifier-hover: rgba(120, 167, 184, .07);
+  --background-modifier-active-hover: rgba(120, 167, 184, .12);
+
+  --text-normal: #DED9CE;
+  --text-muted: #9E978B;
+  --text-faint: #6F6A60;
+  --text-accent: #78A7B8;
+  --text-accent-hover: #9CC0CD;
+  --text-on-accent: #1C1B18;
+  --text-selection: rgba(120, 167, 184, .20);
+  --text-highlight-bg: rgba(201, 138, 116, .22);
+
+  --interactive-accent: #78A7B8;
+  --interactive-accent-hover: #9CC0CD;
+  --interactive-hover: #26241F;
+
+  --tag-background: #23211D;
+  --tag-color: #9E978B;
+  --tag-background-hover: #2C2A25;
+  --tag-color-hover: #DED9CE;
+
+  --code-background: #23211D;
+  --code-normal: #DED9CE;
+  --hr-color: #3B372F;
+  --table-border-color: #3B372F;
+  --table-header-background: #23211D;
+
+  --accent-primary: #78A7B8;
+  --accent-link: #78A7B8;
+  --accent-secondary: #C98A74;
+  --bg-editor: #1C1B18;
+  --bg-sidebar: #161513;
+  --bg-callout: #23211D;
+  --border-subtle: #3B372F;
+  --blockquote-background-color: transparent;
+  --inline-title-color: #78A7B8;
+
+  --sp-teal-link: #78A7B8;
+  --sp-teal-active: #9CC0CD;
+  --sp-blue-light: #78A7B8;
+  --sp-teal-dark: #78A7B8;
+  --sp-surface-gray: #161513;
 }
 
-/* ── 清掉主题里写死的青蓝/霓虹紫 ── */
-.theme-light .mod-right-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
-  background-color: rgba(79, 100, 73, 0.85) !important;
+/* ============ 标题结构色 ============ */
+.theme-light .markdown-rendered h1,
+.theme-light .markdown-rendered h2 { color: #1F4A5C; }
+.theme-dark .markdown-rendered h1,
+.theme-dark .markdown-rendered h2 { color: #78A7B8; }
+.theme-light .markdown-rendered h3,
+.theme-light .markdown-rendered h4 { color: #262421; }
+.theme-dark .markdown-rendered h3,
+.theme-dark .markdown-rendered h4 { color: #DED9CE; }
+
+/* 编号前缀（如 01. 02.）——需要时在正文写 <span class="kicker">01.</span> */
+.kicker, .markdown-rendered .kicker { color: #7E3B2B; font-weight: 600; }
+.theme-dark .kicker, .theme-dark .markdown-rendered .kicker { color: #C98A74; }
+
+/* ============ 引用 / 摘要卡片 ============ */
+/* 主题自带 .theme-light .callout:not(...) 的 (0,3,0) 权重，这里用同级选择器压过 */
+.theme-light.theme-light .callout,
+.theme-dark.theme-dark .callout {
+  background-color: var(--bg-callout);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  padding: .85em 1em;
 }
-.theme-light.theme-light .mod-right-split .workspace-tab-header.is-active:hover {
-  background-color: #3E5039 !important;
+.theme-light.theme-light .callout-title,
+.theme-dark.theme-dark .callout-title {
+  font-family: "Noto Sans SC", "Segoe UI", "Microsoft YaHei", sans-serif;
 }
-.theme-light .is-focused .mod-active .workspace-tab-header.is-active .workspace-tab-header-inner-title {
-  color: #4F6449 !important;
+
+.theme-light.theme-light .markdown-rendered blockquote,
+.theme-dark.theme-dark .markdown-rendered blockquote {
+  background: transparent;
+  border-left: 2px solid var(--accent-secondary);
+  padding: .1em 0 .1em .95em;
+  color: var(--text-normal);
+  font-style: normal;
 }
-.theme-dark.theme-dark .mod-right-split .workspace-tab-header.is-active:hover {
-  background-color: #7E9276 !important;
+
+/* ============ 链接 ============ */
+.markdown-rendered a,
+.cm-hyperlink {
+  color: #2C5F72;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(44, 95, 114, .28);
 }
-.theme-dark .is-focused .mod-active .workspace-tab-header.is-active .workspace-tab-header-inner-title {
-  color: #9DB08F !important;
-}
+.markdown-rendered a:hover,
+.cm-hyperlink:hover { color: #1F4A5C; border-bottom-color: currentColor; }
+.theme-dark .markdown-rendered a,
+.theme-dark .cm-hyperlink { color: #78A7B8; border-bottom-color: rgba(120, 167, 184, .32); }
+.theme-dark .markdown-rendered a:hover,
+.theme-dark .cm-hyperlink:hover { color: #9CC0CD; }
+
+/* ============ 标签态（专色仅三支） ============ */
+.markdown-rendered .tag[href="#已证实"] { color: #2F5D4A; background-color: #E7EFEA; }
+.markdown-rendered .tag[href="#企业披露"],
+.markdown-rendered .tag[href="#待验证"] { color: #7D5A20; background-color: #F4ECDB; }
+.markdown-rendered .tag[href="#分析判断"],
+.markdown-rendered .tag[href="#预测"] { color: #4F4B73; background-color: #ECEBF2; }
+.markdown-rendered .tag[href="#风险"] { color: #7E3B2B; background-color: #F3E7E2; }
+
+.theme-dark .markdown-rendered .tag[href="#已证实"] { color: #86B8A2; background-color: #202C26; }
+.theme-dark .markdown-rendered .tag[href="#企业披露"],
+.theme-dark .markdown-rendered .tag[href="#待验证"] { color: #CFAF73; background-color: #2D261B; }
+.theme-dark .markdown-rendered .tag[href="#分析判断"],
+.theme-dark .markdown-rendered .tag[href="#预测"] { color: #A6A1CC; background-color: #252430; }
+.theme-dark .markdown-rendered .tag[href="#风险"] { color: #C98A74; background-color: #2E211C; }
+
+/* ============ 细微收拾 ============ */
+.markdown-rendered hr { border-top: 1px solid var(--hr-color); }
+.markdown-rendered table th,
+.markdown-rendered table td { padding: .42em .65em; }
+.markdown-rendered tbody tr { border-top: 1px solid var(--table-border-color); }
+.status-bar, .sidebar-toggle-button { color: var(--text-faint); }
