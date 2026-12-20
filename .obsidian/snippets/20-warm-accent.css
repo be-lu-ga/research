@@ -399,23 +399,20 @@ body.theme-dark .markdown-rendered .tag[href="#风险"] { color: #B87A62; backgr
   background-color: #26231F;
   border-left: 2px solid #C9A483;
 }
-/* ============ 顶部条：比侧栏深一档的纸色，图标用墨色 ============
-   坑一：主题在 .theme-light 下写死 --titlebar-text-color-focused:
-   var(--background-primary)（≈#F6F3EB），裸 body 声明压不过它，
-   窗口控制与顶条图标就变成"白纸上的白字"。
-   坑二：--titlebar-background 原本等于侧栏色，两者分不出边界。
-   这里把变量挂到 body.theme-light / body.theme-dark 上，权重对齐。 */
+/* ============ 顶部条：与侧栏拉开明显色阶 ============
+   上一版 #E2DBCA vs 侧栏 #ECE7DC 只差 4%，肉眼分不出（用户判定"没变"）。
+   这版一步拉开到 #D9CFBB，并加 2px 深分隔线；图标压到近墨色。 */
 body.theme-light {
-  --titlebar-background: #E2DBCA;
-  --titlebar-background-focused: #E2DBCA;
-  --titlebar-text-color: #4A3A30;
-  --titlebar-text-color-focused: #2E2A25;
+  --titlebar-background: #D9CFBB;
+  --titlebar-background-focused: #D9CFBB;
+  --titlebar-text-color: #2B2620;
+  --titlebar-text-color-focused: #1F1B17;
   --ribbon-background: #ECE7DC;
   --ribbon-background-collapsed: #ECE7DC;
 }
 body.theme-dark {
-  --titlebar-background: #151312;
-  --titlebar-background-focused: #151312;
+  --titlebar-background: #121110;
+  --titlebar-background-focused: #121110;
   --titlebar-text-color: #A9A296;
   --titlebar-text-color-focused: #DDD7CC;
   --ribbon-background: #131210;
@@ -423,8 +420,8 @@ body.theme-dark {
 }
 body.theme-light .titlebar,
 body.theme-light .workspace-tab-header-container {
-  background-color: #E2DBCA !important;
-  border-bottom: 1px solid #C7BCA6 !important;
+  background-color: #D9CFBB !important;
+  border-bottom: 2px solid #B9AC94 !important;
 }
 body.theme-light .workspace-ribbon,
 body.theme-light .workspace-ribbon.mod-left,
@@ -434,8 +431,8 @@ body.theme-light .workspace-ribbon.mod-right {
 }
 body.theme-dark .titlebar,
 body.theme-dark .workspace-tab-header-container {
-  background-color: #151312 !important;
-  border-bottom: 1px solid #2C2822 !important;
+  background-color: #121110 !important;
+  border-bottom: 2px solid #33302A !important;
 }
 body.theme-dark .workspace-ribbon,
 body.theme-dark .workspace-ribbon.mod-left,
@@ -443,7 +440,7 @@ body.theme-dark .workspace-ribbon.mod-right {
   background-color: #131210 !important;
 }
 
-/* 图标：墨色常态（0,3,0 权重，压过主题的 .theme-light .clickable-icon） */
+/* 图标：近墨色常态（对比约 11:1），激活态深褐染 + 墨色 */
 body.theme-light .workspace-ribbon .clickable-icon,
 body.theme-light .workspace-ribbon .side-dock-ribbon-action,
 body.theme-light .workspace-ribbon .sidebar-toggle-button,
@@ -451,16 +448,16 @@ body.theme-light .workspace-tab-header-container .clickable-icon,
 body.theme-light .workspace-tab-header-tab-list .clickable-icon,
 body.theme-light .titlebar .clickable-icon,
 body.theme-light .titlebar-button {
-  color: #4A3A30 !important;
-  --icon-color: #4A3A30 !important;
-  --icon-color-hover: #211E1A !important;
-  --icon-color-active: #7A5545 !important;
+  color: #241F1B !important;
+  --icon-color: #241F1B !important;
+  --icon-color-hover: #100E0C !important;
+  --icon-color-active: #4A3A30 !important;
 }
 body.theme-light .workspace-ribbon .clickable-icon:hover,
 body.theme-light .workspace-tab-header-container .clickable-icon:hover,
 body.theme-light .workspace-tab-header-tab-list .clickable-icon:hover,
 body.theme-light .titlebar .clickable-icon:hover {
-  background-color: rgba(122, 85, 69, .12) !important;
+  background-color: rgba(74, 58, 48, .14) !important;
   border-radius: 4px;
 }
 body.theme-light .workspace-ribbon .clickable-icon.is-active,
@@ -468,9 +465,9 @@ body.theme-light .workspace-ribbon .side-dock-ribbon-action.is-active,
 body.theme-light .workspace-ribbon .sidebar-toggle-button.is-active,
 body.theme-light .workspace-tab-header-container .clickable-icon.is-active,
 body.theme-light .workspace-tab-header-tab-list .clickable-icon.is-active {
-  color: #2E2A25 !important;
-  --icon-color: #2E2A25 !important;
-  background-color: rgba(122, 85, 69, .18) !important;
+  color: #1F1B17 !important;
+  --icon-color: #1F1B17 !important;
+  background-color: rgba(74, 58, 48, .2) !important;
   border-radius: 4px;
 }
 body.theme-dark .workspace-ribbon .clickable-icon,
@@ -480,18 +477,18 @@ body.theme-dark .workspace-tab-header-container .clickable-icon,
 body.theme-dark .workspace-tab-header-tab-list .clickable-icon,
 body.theme-dark .titlebar .clickable-icon,
 body.theme-dark .titlebar-button {
-  color: #A9A296 !important;
-  --icon-color: #A9A296 !important;
+  color: #B5AD9F !important;
+  --icon-color: #B5AD9F !important;
 }
 body.theme-dark .workspace-ribbon .clickable-icon.is-active,
 body.theme-dark .workspace-tab-header-container .clickable-icon.is-active,
 body.theme-dark .workspace-tab-header-tab-list .clickable-icon.is-active {
-  color: #DDD7CC !important;
-  --icon-color: #DDD7CC !important;
-  background-color: rgba(201, 164, 131, .2) !important;
+  color: #EDE7DA !important;
+  --icon-color: #EDE7DA !important;
+  background-color: rgba(201, 164, 131, .22) !important;
 }
 
-/* 选中页签：纸白浮起，与顶条形成明度差 */
+/* 选中页签：纸白浮起 */
 body.theme-light .workspace-tab-header.is-active .workspace-tab-header-inner {
   background-color: #F6F3EB !important;
   border-left: 2px solid #7A5545 !important;
