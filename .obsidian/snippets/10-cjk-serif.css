@@ -1,0 +1,8 @@
+/* 中文衬线补丁：西文保留主题字体，中文用宋体系，避免与西文衬线混排割裂 */
+.theme-light, .theme-dark {
+  --font-text-theme: 'Literata', 'Songti SC', 'Source Han Serif SC', 'Noto Serif SC', 'STSong', 'SimSun', serif;
+  --font-text: var(--font-text-theme);
+}
+.markdown-reading-view, .markdown-source-view, .cm-content, .markdown-preview-view {
+  font-family: var(--font-text-theme);
+}

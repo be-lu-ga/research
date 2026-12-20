@@ -1,4 +1,7 @@
 {
-  "cssTheme": "Latsidian",
-  "theme": "light"
+  "cssTheme": "Mokume",
+  "theme": "light",
+  "enabledCssSnippets": [
+    "10-cjk-serif"
+  ]
 }
