@@ -1,7 +1,9 @@
 {
-  "enabledCssSnippets": [
-    "10-cjk-serif"
-  ],
   "cssTheme": "Soft Paper",
-  "theme": "light"
+  "theme": "moonstone",
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "10-cjk-serif",
+    "20-warm-accent"
+  ]
 }

@@ -1,0 +1,31 @@
+/* Soft Paper 去蓝：把原来的青蓝强调色（sapphire #1A7DA4）换成赭石/暖棕 */
+.theme-light {
+  --ctp-accent: 156, 82, 39;           /* #9C5227 赭石，在 #EEE6DD 上对比约 4.6:1 */
+  --ctp-sapphire: 156, 82, 39;
+  --sp-blue-light: #9C5227;
+}
+
+.theme-dark {
+  --ctp-accent: 214, 138, 90;          /* 暗色里用亮一点的琥珀棕 */
+  --ctp-sapphire: 214, 138, 90;
+  --sp-blue-light: #D08A5A;
+}
+
+/* 原主题写死的几处蓝色（标签 hover / 激活标签标题）一起改暖 */
+.theme-light .mod-right-split .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+  background-color: rgba(156, 82, 39, 0.9) !important;
+}
+.theme-light.theme-light .mod-right-split .workspace-tab-header.is-active:hover {
+  background-color: #8A4720 !important;
+}
+.theme-light .is-focused .mod-active .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: #9C5227 !important;
+}
+
+/* 选中文字高亮跟强调色同源，避免残留蓝 */
+.theme-light {
+  --text-selection: rgba(156, 82, 39, 0.22);
+}
+.theme-dark {
+  --text-selection: rgba(214, 138, 90, 0.25);
+}
