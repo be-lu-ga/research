@@ -1,0 +1,11 @@
+# Obsidian 运行态（每次打开都在变，不入库）
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/plugins/*/data.json
+.trash/
+
+# 系统与临时
+.DS_Store
+Thumbs.db
+*.tmp

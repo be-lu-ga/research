@@ -1,0 +1,10 @@
+{
+  "attachmentFolderPath": "attachments",
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "relative",
+  "useMarkdownLinks": true,
+  "readableLineLength": false,
+  "showUnsupportedFiles": false,
+  "promptDelete": true,
+  "defaultViewMode": "preview"
+}
