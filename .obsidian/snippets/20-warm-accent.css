@@ -399,3 +399,58 @@ body.theme-dark .markdown-rendered .tag[href="#风险"] { color: #B87A62; backgr
   background-color: #26231F;
   border-left: 2px solid #C9A483;
 }
+
+/* ============ 顶部褐色条上的图标：可读性修复 ============
+   主题 --titlebar-background: rgb(var(--ctp-accent)) ≈ #755747（褐），
+   而图标默认色接近 --text-faint、激活态用 --accent（#7A5545）——
+   两者都落在褐底上，选中后几乎同色，看起来"消失"。
+   方案：常态给浅纸色，激活态反过来做成纸色小底 + 墨色图标。 */
+body .workspace-ribbon .clickable-icon,
+body .workspace-ribbon .side-dock-ribbon-action,
+body .workspace-ribbon .sidebar-toggle-button,
+body .workspace-tab-header-container .clickable-icon,
+body .workspace-tab-header-tab-list .clickable-icon,
+body .titlebar .clickable-icon,
+body .titlebar-button {
+  color: #F2EDE2 !important;
+  --icon-color: #F2EDE2 !important;
+  --icon-color-hover: #FFFDF7 !important;
+  --icon-color-active: #F2EDE2 !important;
+}
+body .workspace-ribbon .clickable-icon:hover,
+body .workspace-tab-header-container .clickable-icon:hover,
+body .workspace-tab-header-tab-list .clickable-icon:hover,
+body .titlebar .clickable-icon:hover {
+  background-color: rgba(242, 237, 226, .16) !important;
+  border-radius: 4px;
+}
+/* 激活：纸色小底 + 墨色图标，对比约 10:1 */
+body .workspace-ribbon .clickable-icon.is-active,
+body .workspace-ribbon .side-dock-ribbon-action.is-active,
+body .workspace-ribbon .sidebar-toggle-button.is-active,
+body .workspace-tab-header-container .clickable-icon.is-active,
+body .workspace-tab-header-tab-list .clickable-icon.is-active {
+  color: #4A3A30 !important;
+  --icon-color: #4A3A30 !important;
+  --icon-color-active: #4A3A30 !important;
+  background-color: #F2EDE2 !important;
+  border-radius: 4px;
+}
+/* 深色模式：顶条是近黑，图标本已够亮，只修激活态 */
+body.theme-dark .workspace-ribbon .clickable-icon,
+body.theme-dark .workspace-tab-header-container .clickable-icon,
+body.theme-dark .titlebar .clickable-icon,
+body.theme-dark .titlebar-button {
+  color: #DDD7CC !important;
+  --icon-color: #DDD7CC !important;
+}
+body.theme-dark .workspace-ribbon .clickable-icon.is-active,
+body.theme-dark .workspace-ribbon .side-dock-ribbon-action.is-active,
+body.theme-dark .workspace-ribbon .sidebar-toggle-button.is-active,
+body.theme-dark .workspace-tab-header-container .clickable-icon.is-active,
+body.theme-dark .workspace-tab-header-tab-list .clickable-icon.is-active {
+  color: #1A1815 !important;
+  --icon-color: #1A1815 !important;
+  background-color: #DDD7CC !important;
+  border-radius: 4px;
+}
