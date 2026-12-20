@@ -72,6 +72,7 @@ research/
 
 - 主题：**Soft Paper**（猫眼石亮/暗双色，基于 Catppuccin 变量）；配色与排版全部由两个 CSS 片段控制，不依赖第三方调参面板。
 - `.obsidian/snippets/10-cjk-serif.css`：正文 思源宋体（Noto Serif SC）+ Georgia，标题/表格/界面 思源黑体（Noto Sans SC），行高 1.75，阅读宽度 760px。
-- `.obsidian/snippets/20-warm-accent.css`：浅色「象牙宣纸 #F8F5EE / 边栏 #EFECE3 / 卡片 #F2EEE4」；深色「暖石墨 #1C1B18 / 边栏 #161513 / 卡片 #23211D」。专色三支：普鲁士蓝 #1F4A5C（结构）、钢蓝 #2C5F72（链接）、赭石 #7E3B2B（编号与结论）。
-- 证据标签配色（在正文写 `#已证实` `#企业披露` `#待验证` `#分析判断` `#预测` `#风险` 即生效）：苔绿 / 旧金 / 靛灰 / 赭石，深浅两套。
+- `.obsidian/snippets/20-warm-accent.css`：**去蓝双主题**。浅色「宣纸 × 熟褐墨」正文 #F6F3EB / 侧栏 #ECE7DC / 表头与引用 #E5DFD2 / 强调 #5C3D2E / 点缀 #8A4B36；深色「炭焙纸 × 暖铜灰」正文 #191715 / 侧栏 #131210 / 表面 #211F1C / 强调 #C9A483 / 点缀 #B87A62。强调色只有熟褐一支，不出现冷蓝。
+- 表格去竖线：只保留行间 1px 同色系横线（浅 #DFD9CC / 深 #2B2824），表头用 surface 底色；文件与页签选中态改为 surface 底 + 2px 左侧竖条（浅 #5C3D2E / 深 #C9A483），不用整块色块。
+- 证据标签配色（在正文写 `#已证实` `#企业披露` `#待验证` `#分析判断` `#预测` `#风险` 即生效）：苔绿 / 旧金 / 烟褐 / 铁锈赭，深浅两套；阶段标签建议用行内代码 `L3→L4`，走等宽微弱底，不做彩色胶囊。
 - 字体安装位置：`%LOCALAPPDATA%\Microsoft\Windows\Fonts`（Noto Serif SC Regular/Bold/SemiBold，用户级安装，无需管理员）。

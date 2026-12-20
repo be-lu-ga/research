@@ -5,7 +5,10 @@
    阅读宽度 760px · 行高 1.75
    ───────────────────────────────────────────── */
 
-body {
+/* 主题把 --font-text / --heading-font 定义在 .theme-light 上（权重 0,1,0），
+   这里用双类名提权，确保衬线正文不被主题的 Space Grotesk 抢走 */
+body.theme-light.theme-light,
+body.theme-dark.theme-dark {
   /* 正文：拉丁 Georgia 在前，中文落到思源宋体，再退宋体 */
   --font-text: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
   --font-text-theme: Georgia, "Noto Serif SC", "SimSun", serif;
