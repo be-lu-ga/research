@@ -86,3 +86,17 @@ body.theme-dark.theme-dark {
   font-size: .88em;
   color: var(--text-muted);
 }
+
+/* ── 宽表格文档 ──
+   正文默认仍 760px；表格多（雷达 9 列、台账 10 列）的文档在 frontmatter 写
+   `cssclass: wide`，阅读区放宽到 1180px，表格不再被右边缘裁掉。 */
+.markdown-preview-view.wide .markdown-preview-sizer,
+.markdown-source-view.mod-cm6.wide .cm-sizer {
+  max-width: 1180px;
+}
+
+/* 兜底：即便没有 wide，也不把超出部分硬裁掉，改为容器内横向滚动 */
+.markdown-preview-view,
+.markdown-reading-view {
+  overflow-x: auto;
+}

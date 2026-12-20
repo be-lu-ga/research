@@ -18,15 +18,15 @@ body.theme-light {
   --ctp-subtext0: 126, 119, 108;
   --ctp-overlay1: 143, 136, 124;  /* #8F887C */
   --ctp-overlay0: 168, 161, 149;
-  --ctp-sapphire: 92, 61, 46;     /* #5C3D2E 熟褐 */
-  --ctp-blue: 92, 61, 46;
-  --ctp-teal: 138, 75, 54;        /* #8A4B36 铁锈赭 */
+  --ctp-sapphire: 122, 85, 69;     /* #7A5545 熟褐 */
+  --ctp-blue: 122, 85, 69;
+  --ctp-teal: 155, 95, 69;        /* #9B5F45 铁锈赭 */
   --ctp-green: 47, 93, 74;
   --ctp-yellow: 125, 90, 32;
-  --ctp-peach: 138, 75, 54;
+  --ctp-peach: 155, 95, 69;
   --ctp-lavender: 87, 80, 63;
   --ctp-mauve: 87, 80, 63;
-  --ctp-red: 138, 75, 54;
+  --ctp-red: 155, 95, 69;
 
   /* Obsidian 核心变量 */
   --background-primary: #F6F3EB;
@@ -35,20 +35,20 @@ body.theme-light {
   --background-secondary-alt: #E7E1D4;
   --background-modifier-border: #DFD9CC;
   --background-modifier-border-hover: #D2CBB9;
-  --background-modifier-hover: rgba(92, 61, 46, .05);
-  --background-modifier-active-hover: rgba(92, 61, 46, .09);
+  --background-modifier-hover: rgba(122, 85, 69, .05);
+  --background-modifier-active-hover: rgba(122, 85, 69, .09);
 
   --text-normal: #282522;
   --text-muted: #5F5950;
   --text-faint: #8F887C;
-  --text-accent: #5C3D2E;
-  --text-accent-hover: #8A4B36;
+  --text-accent: #7A5545;
+  --text-accent-hover: #9B5F45;
   --text-on-accent: #F6F3EB;
-  --text-selection: rgba(92, 61, 46, .16);
-  --text-highlight-bg: rgba(138, 75, 54, .15);
+  --text-selection: rgba(122, 85, 69, .16);
+  --text-highlight-bg: rgba(155, 95, 69, .15);
 
-  --interactive-accent: #5C3D2E;
-  --interactive-accent-hover: #8A4B36;
+  --interactive-accent: #7A5545;
+  --interactive-accent-hover: #9B5F45;
   --interactive-hover: #E7E1D4;
 
   --tag-background: #ECE7DC;
@@ -63,23 +63,23 @@ body.theme-light {
   --table-header-background: #E5DFD2;
 
   /* 方案专色 */
-  --accent: #5C3D2E;
-  --accent-soft: #8A4B36;
+  --accent: #7A5545;
+  --accent-soft: #9B5F45;
   --bg-editor: #F6F3EB;
   --bg-sidebar: #ECE7DC;
   --bg-surface: #E5DFD2;
   --bg-callout: #E5DFD2;
   --border-subtle: #DFD9CC;
-  --accent-primary: #5C3D2E;
-  --accent-secondary: #8A4B36;
+  --accent-primary: #7A5545;
+  --accent-secondary: #9B5F45;
   --blockquote-background-color: transparent;
-  --inline-title-color: #5C3D2E;
+  --inline-title-color: #7A5545;
 
   /* Soft Paper 内部写死色，一并覆盖，避免残留冷调 */
-  --sp-teal-link: #5C3D2E;
-  --sp-teal-active: #8A4B36;
-  --sp-blue-light: #5C3D2E;
-  --sp-teal-dark: #5C3D2E;
+  --sp-teal-link: #7A5545;
+  --sp-teal-active: #9B5F45;
+  --sp-blue-light: #7A5545;
+  --sp-teal-dark: #7A5545;
   --sp-surface-gray: #ECE7DC;
 }
 
@@ -161,7 +161,7 @@ body.theme-dark {
 /* ============ 标题结构色（只留熟褐一支） ============ */
 body.theme-light .markdown-rendered h1,
 body.theme-light .markdown-rendered h2,
-body.theme-light .inline-title { color: #5C3D2E; }
+body.theme-light .inline-title { color: #7A5545; }
 body.theme-dark .markdown-rendered h1,
 body.theme-dark .markdown-rendered h2,
 body.theme-dark .inline-title { color: #C9A483; }
@@ -171,7 +171,7 @@ body.theme-dark .markdown-rendered h3,
 body.theme-dark .markdown-rendered h4 { color: #DDD7CC; }
 
 /* 小字号点缀（阶段箭头、编号前缀） */
-.kicker { color: #8A4B36; font-weight: 600; }
+.kicker { color: #9B5F45; font-weight: 600; }
 body.theme-dark .kicker { color: #B87A62; }
 .markdown-rendered strong { font-weight: 650; }
 
@@ -204,13 +204,13 @@ body.theme-dark .kicker { color: #B87A62; }
 .theme-light.theme-light .cm-hmd-internal-link,
 .theme-light.theme-light .cm-link,
 .theme-light.theme-light .cm-url {
-  color: #5C3D2E;
+  color: #7A5545;
   text-decoration: none;
-  border-bottom: 1px solid rgba(92, 61, 46, .3);
+  border-bottom: 1px solid rgba(122, 85, 69, .3);
 }
 .theme-light.theme-light .markdown-rendered a:hover,
 .theme-light.theme-light .markdown-rendered .internal-link:hover,
-.theme-light.theme-light .cm-hyperlink:hover { color: #8A4B36; }
+.theme-light.theme-light .cm-hyperlink:hover { color: #9B5F45; }
 
 .theme-dark.theme-dark .markdown-rendered a,
 .theme-dark.theme-dark .markdown-rendered .internal-link,
@@ -261,7 +261,7 @@ body.theme-dark .kicker { color: #B87A62; }
 .theme-light.theme-light .nav-folder-title.is-active,
 .theme-light.theme-light .tree-item-self.is-active {
   background-color: #E3DDD0;
-  border-left: 2px solid #5C3D2E;
+  border-left: 2px solid #7A5545;
   border-radius: 0 3px 3px 0;
   color: #282522;
 }
@@ -281,7 +281,7 @@ body.theme-dark .kicker { color: #B87A62; }
 /* 文件树里被选中的页签，也别整块上色 */
 .theme-light.theme-light .workspace-tab-header.is-active .workspace-tab-header-inner {
   background-color: #E3DDD0;
-  border-left: 2px solid #5C3D2E;
+  border-left: 2px solid #7A5545;
 }
 .theme-dark.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner {
   background-color: #26231F;
@@ -294,7 +294,7 @@ body.theme-dark .kicker { color: #B87A62; }
 .markdown-rendered .tag[href="#待验证"] { color: #7D5A20; background-color: #F4ECDB; }
 .markdown-rendered .tag[href="#分析判断"],
 .markdown-rendered .tag[href="#预测"] { color: #57503F; background-color: #E9E4D6; }
-.markdown-rendered .tag[href="#风险"] { color: #8A4B36; background-color: #F0E3DA; }
+.markdown-rendered .tag[href="#风险"] { color: #9B5F45; background-color: #F0E3DA; }
 
 body.theme-dark .markdown-rendered .tag[href="#已证实"] { color: #86B8A2; background-color: #1F2A24; }
 body.theme-dark .markdown-rendered .tag[href="#企业披露"],
@@ -320,3 +320,55 @@ body.theme-dark .markdown-rendered .tag[href="#风险"] { color: #B87A62; backgr
 .markdown-rendered table th,
 .markdown-rendered table td { padding: .42em .65em; }
 .status-bar, .sidebar-toggle-button { color: var(--text-faint); }
+
+/* ============ 文件树：清掉主题自带的灰底/整块色块 ============
+   主题在 light 下给根级文件铺 #D0CFCE 灰底、给文件夹子项上浅色字，
+   这里统一改回透明底 + 正文色，只用 2px 左竖条表示选中。 */
+.theme-light .nav-files-container .nav-file-title,
+.theme-light .nav-files-container .nav-folder-title,
+.theme-light .nav-files-container .nav-file-title-content,
+.theme-light .nav-files-container .nav-folder-title-content {
+  background-color: transparent;
+  color: var(--text-normal) !important;
+}
+.theme-dark .nav-files-container .nav-file-title,
+.theme-dark .nav-files-container .nav-folder-title,
+.theme-dark .nav-files-container .nav-file-title-content,
+.theme-dark .nav-files-container .nav-folder-title-content {
+  background-color: transparent;
+  color: var(--text-normal) !important;
+}
+
+/* 选中：surface 底 + 2px 竖条（浅 熟褐 / 深 暖沙） */
+.theme-light .nav-files-container .nav-file-title.is-active,
+.theme-light .nav-files-container .nav-folder-title.is-active,
+.theme-light .tree-item-self.is-active {
+  background-color: #E3DDD0 !important;
+  border-left: 2px solid #7A5545 !important;
+  border-radius: 0 3px 3px 0 !important;
+  color: #282522 !important;
+}
+.theme-dark .nav-files-container .nav-file-title.is-active,
+.theme-dark .nav-files-container .nav-folder-title.is-active,
+.theme-dark .tree-item-self.is-active {
+  background-color: #26231F !important;
+  border-left: 2px solid #C9A483 !important;
+  border-radius: 0 3px 3px 0 !important;
+  color: #DDD7CC !important;
+}
+.theme-light .nav-files-container .nav-file-title,
+.theme-light .nav-files-container .nav-folder-title,
+.theme-dark .nav-files-container .nav-file-title,
+.theme-dark .nav-files-container .nav-folder-title {
+  border-left: 2px solid transparent;
+}
+
+/* 工作区页签选中态：同样不用整块色 */
+.theme-light .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: #E3DDD0;
+  border-left: 2px solid #7A5545;
+}
+.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: #26231F;
+  border-left: 2px solid #C9A483;
+}
