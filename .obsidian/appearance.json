@@ -4,6 +4,7 @@
   "showRibbon": true,
   "enabledCssSnippets": [
     "10-cjk-serif",
-    "20-warm-accent"
+    "20-warm-accent",
+    "30-paper-grain"
   ]
 }
