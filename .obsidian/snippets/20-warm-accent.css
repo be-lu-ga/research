@@ -399,76 +399,85 @@ body.theme-dark .markdown-rendered .tag[href="#风险"] { color: #B87A62; backgr
   background-color: #26231F;
   border-left: 2px solid #C9A483;
 }
-/* ============ 顶部条：由褐色改纸色 ============
-   主题原本 --titlebar-background: rgb(var(--ctp-accent)) ≈ #755747 褐，
-   图标无论常态还是激活态都压在褐底上，怎么调都发闷。改成纸色后，
-   图标用墨色、激活态用淡褐染 + 竖条，与正文一套语言。 */
-body {
-  --titlebar-background: #ECE7DC;
-  --titlebar-background-focused: #ECE7DC;
-  --titlebar-text-color: #5F5950;
-  --titlebar-text-color-focused: #3B352F;
+/* ============ 顶部条：比侧栏深一档的纸色，图标用墨色 ============
+   坑一：主题在 .theme-light 下写死 --titlebar-text-color-focused:
+   var(--background-primary)（≈#F6F3EB），裸 body 声明压不过它，
+   窗口控制与顶条图标就变成"白纸上的白字"。
+   坑二：--titlebar-background 原本等于侧栏色，两者分不出边界。
+   这里把变量挂到 body.theme-light / body.theme-dark 上，权重对齐。 */
+body.theme-light {
+  --titlebar-background: #E2DBCA;
+  --titlebar-background-focused: #E2DBCA;
+  --titlebar-text-color: #4A3A30;
+  --titlebar-text-color-focused: #2E2A25;
   --ribbon-background: #ECE7DC;
   --ribbon-background-collapsed: #ECE7DC;
 }
-body .titlebar,
-body .workspace-ribbon,
-body .workspace-ribbon.mod-left,
-body .workspace-ribbon.mod-right,
-body .workspace-tab-header-container {
-  background-color: #ECE7DC !important;
-  border-bottom: 1px solid #DCD4C4;
-}
 body.theme-dark {
-  --titlebar-background: #1B1916;
-  --titlebar-background-focused: #1B1916;
+  --titlebar-background: #151312;
+  --titlebar-background-focused: #151312;
   --titlebar-text-color: #A9A296;
   --titlebar-text-color-focused: #DDD7CC;
-  --ribbon-background: #1B1916;
-  --ribbon-background-collapsed: #1B1916;
+  --ribbon-background: #131210;
+  --ribbon-background-collapsed: #131210;
+}
+body.theme-light .titlebar,
+body.theme-light .workspace-tab-header-container {
+  background-color: #E2DBCA !important;
+  border-bottom: 1px solid #C7BCA6 !important;
+}
+body.theme-light .workspace-ribbon,
+body.theme-light .workspace-ribbon.mod-left,
+body.theme-light .workspace-ribbon.mod-right {
+  background-color: #ECE7DC !important;
+  border-bottom: 0 !important;
 }
 body.theme-dark .titlebar,
+body.theme-dark .workspace-tab-header-container {
+  background-color: #151312 !important;
+  border-bottom: 1px solid #2C2822 !important;
+}
 body.theme-dark .workspace-ribbon,
 body.theme-dark .workspace-ribbon.mod-left,
-body.theme-dark .workspace-ribbon.mod-right,
-body.theme-dark .workspace-tab-header-container {
-  background-color: #1B1916 !important;
-  border-bottom: 1px solid #2C2822;
+body.theme-dark .workspace-ribbon.mod-right {
+  background-color: #131210 !important;
 }
 
-/* 图标：墨色常态，淡褐染悬停，激活加深 + 竖条 */
-body .workspace-ribbon .clickable-icon,
-body .workspace-ribbon .side-dock-ribbon-action,
-body .workspace-ribbon .sidebar-toggle-button,
-body .workspace-tab-header-container .clickable-icon,
-body .workspace-tab-header-tab-list .clickable-icon,
-body .titlebar .clickable-icon,
-body .titlebar-button {
-  color: #5F5950 !important;
-  --icon-color: #5F5950 !important;
-  --icon-color-hover: #2E2A25 !important;
+/* 图标：墨色常态（0,3,0 权重，压过主题的 .theme-light .clickable-icon） */
+body.theme-light .workspace-ribbon .clickable-icon,
+body.theme-light .workspace-ribbon .side-dock-ribbon-action,
+body.theme-light .workspace-ribbon .sidebar-toggle-button,
+body.theme-light .workspace-tab-header-container .clickable-icon,
+body.theme-light .workspace-tab-header-tab-list .clickable-icon,
+body.theme-light .titlebar .clickable-icon,
+body.theme-light .titlebar-button {
+  color: #4A3A30 !important;
+  --icon-color: #4A3A30 !important;
+  --icon-color-hover: #211E1A !important;
   --icon-color-active: #7A5545 !important;
 }
-body .workspace-ribbon .clickable-icon:hover,
-body .workspace-tab-header-container .clickable-icon:hover,
-body .workspace-tab-header-tab-list .clickable-icon:hover,
-body .titlebar .clickable-icon:hover {
-  background-color: rgba(122, 85, 69, .1) !important;
+body.theme-light .workspace-ribbon .clickable-icon:hover,
+body.theme-light .workspace-tab-header-container .clickable-icon:hover,
+body.theme-light .workspace-tab-header-tab-list .clickable-icon:hover,
+body.theme-light .titlebar .clickable-icon:hover {
+  background-color: rgba(122, 85, 69, .12) !important;
   border-radius: 4px;
-  color: #2E2A25 !important;
 }
-body .workspace-ribbon .clickable-icon.is-active,
-body .workspace-ribbon .side-dock-ribbon-action.is-active,
-body .workspace-ribbon .sidebar-toggle-button.is-active,
-body .workspace-tab-header-container .clickable-icon.is-active,
-body .workspace-tab-header-tab-list .clickable-icon.is-active {
-  color: #3B352F !important;
-  --icon-color: #3B352F !important;
-  background-color: rgba(122, 85, 69, .16) !important;
+body.theme-light .workspace-ribbon .clickable-icon.is-active,
+body.theme-light .workspace-ribbon .side-dock-ribbon-action.is-active,
+body.theme-light .workspace-ribbon .sidebar-toggle-button.is-active,
+body.theme-light .workspace-tab-header-container .clickable-icon.is-active,
+body.theme-light .workspace-tab-header-tab-list .clickable-icon.is-active {
+  color: #2E2A25 !important;
+  --icon-color: #2E2A25 !important;
+  background-color: rgba(122, 85, 69, .18) !important;
   border-radius: 4px;
 }
 body.theme-dark .workspace-ribbon .clickable-icon,
+body.theme-dark .workspace-ribbon .side-dock-ribbon-action,
+body.theme-dark .workspace-ribbon .sidebar-toggle-button,
 body.theme-dark .workspace-tab-header-container .clickable-icon,
+body.theme-dark .workspace-tab-header-tab-list .clickable-icon,
 body.theme-dark .titlebar .clickable-icon,
 body.theme-dark .titlebar-button {
   color: #A9A296 !important;
@@ -479,11 +488,11 @@ body.theme-dark .workspace-tab-header-container .clickable-icon.is-active,
 body.theme-dark .workspace-tab-header-tab-list .clickable-icon.is-active {
   color: #DDD7CC !important;
   --icon-color: #DDD7CC !important;
-  background-color: rgba(201, 164, 131, .18) !important;
+  background-color: rgba(201, 164, 131, .2) !important;
 }
 
-/* 选中页签：纸白浮起（比顶条的 #ECE7DC 更亮一档） */
-body .workspace-tab-header.is-active .workspace-tab-header-inner {
+/* 选中页签：纸白浮起，与顶条形成明度差 */
+body.theme-light .workspace-tab-header.is-active .workspace-tab-header-inner {
   background-color: #F6F3EB !important;
   border-left: 2px solid #7A5545 !important;
 }
