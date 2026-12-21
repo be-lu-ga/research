@@ -413,3 +413,16 @@ body.theme-dark .markdown-rendered table th {
   font-size: 1em;
   line-height: 1.4;
 }
+
+/* ============ 表格字号（第二版：固定像素） ============
+   上一版用 .8em，随 19px 正文继承后仍是 15.2px，且 em 会叠加在多级元素上。
+   这里直接锁 14px，表头/单元格一并锁定。 */
+body.theme-light .markdown-rendered table,
+body.theme-dark .markdown-rendered table,
+body.theme-light .markdown-rendered table th,
+body.theme-dark .markdown-rendered table th,
+body.theme-light .markdown-rendered table td,
+body.theme-dark .markdown-rendered table td {
+  font-size: 14px !important;
+  line-height: 1.45;
+}
