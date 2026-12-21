@@ -399,3 +399,17 @@ body.theme-dark .markdown-rendered .tag[href="#风险"] { color: #B87A62; backgr
   background-color: #26231F;
   border-left: 2px solid #C9A483;
 }
+
+/* ============ 表格字号回收 ============
+   正文基准提到 19px 后，表内文字跟着放大，7 列表格挤成一片。
+   表格单独按 0.8em（≈15px）排版：比正文小一档，仍可读。 */
+body.theme-light .markdown-rendered table,
+body.theme-dark .markdown-rendered table {
+  font-size: .8em;
+  line-height: 1.5;
+}
+body.theme-light .markdown-rendered table th,
+body.theme-dark .markdown-rendered table th {
+  font-size: 1em;
+  line-height: 1.4;
+}
