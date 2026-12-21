@@ -2,7 +2,7 @@
    10 · 排版层（覆盖 10-cjk-serif）
    正文：思源宋体（Noto Serif SC）+ Georgia
    标题/表格/界面：思源黑体（Noto Sans SC）
-   阅读宽度 760px · 行高 1.75
+   阅读宽度 760px · 正文 19px · 行高 1.8
    ───────────────────────────────────────────── */
 
 /* 主题把 --font-text / --heading-font 定义在 .theme-light 上（权重 0,1,0），
@@ -21,9 +21,9 @@ body.theme-dark.theme-dark {
   --font-interface-override: "Noto Sans SC", "Segoe UI", "Microsoft YaHei", sans-serif;
   --font-monospace-theme: "Cascadia Mono", "Consolas", "Microsoft YaHei", monospace;
 
-  --line-height-normal: 1.75;
+  --line-height-normal: 1.8;
   --line-height-tight: 1.35;
-  --font-text-size: 17px;
+  --font-text-size: 19px;
 }
 
 /* 阅读宽度：720–780 区间取 760，编辑器与阅读视图一致 */
@@ -119,4 +119,17 @@ body.theme-dark.theme-dark {
 /* 宽版文档里让表格吃满 1180px，列宽由内容自然分配 */
 .markdown-preview-view.wide .markdown-rendered table {
   min-width: 100%;
+}
+/* 正文字号：Obsidian 的「外观 → 字体大小」会把 --font-text-size 写成
+   body 的内联样式，普通规则压不过，故同时给容器直接定字号（!important
+   的作者样式优先于内联普通声明），保证 19px 真正生效。 */
+body {
+  --font-text-size: 19px !important;
+}
+.markdown-preview-view,
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-content,
+.markdown-source-view.mod-cm6 .cm-line {
+  font-size: 19px !important;
+  line-height: 1.8;
 }
