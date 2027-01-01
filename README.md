@@ -40,10 +40,10 @@ research/
 
 | 任务 | id | 计划 | 版本 |
 |---|---|---|---|
-| 科技产业周报 | `automation_29fe01d3-c8be-4b9f-8323-ee307808685c` | weekly / MO / 10:00 | revision 4（prompt 已按 v4.1 重写） |
-| 科技产业月报 | `automation_4ca209e2-48e0-4547-b345-9254b5a9540e` | monthly / day 3 / 10:00 | revision 2（prompt 已按 v4.1 重写） |
+| 科技产业周报 | `automation_29fe01d3-c8be-4b9f-8323-ee307808685c` | weekly / MO / 10:00 | revision 6（v4.1 + Git 提交与推送） |
+| 科技产业月报 | `automation_4ca209e2-48e0-4547-b345-9254b5a9540e` | monthly / day 3 / 10:00 | revision 4（v4.1 + Git 提交与推送） |
 
-两者均为全新会话、workspace-write 权限、单次最大并发 1；prompt 要求先读 `研究规范.md`，因此规范继续升级时无需改任务本身。
+两者均为全新会话、workspace-write 权限、单次最大并发 1；prompt 要求先读 `研究规范.md`，因此规范继续升级时无需改任务本身。两者的提示词末尾均含「Git 提交与推送」段：只暂存本期文件，提交后 `git push origin master` 并核对远端。
 
 年报尚未建定时任务，提示词全文见 `年报提示词.md`；建任务时直接复制其中「提示词全文」即可。
 
